@@ -1,0 +1,41 @@
+import random
+
+# Розміри таблиці
+n = 4
+m = 5
+
+# Створення таблиці
+matrix = []
+for i in range(n):
+    row = []
+    for j in range(m):
+        row.append(random.randint(1, 10))
+    matrix.append(row)
+
+# Виведення таблиці
+print("Таблиця:")
+for row in matrix:
+    print(row)
+
+# Введення числа для пошуку
+x = int(input("\nВведіть число для пошуку: "))
+
+found = False
+positions = []
+
+# Пошук
+for i in range(n):
+    for j in range(m):
+        if matrix[i][j] == x:
+            found = True
+            positions.append((i, j))
+
+# Результат
+if found:
+    print(f"\nЧисло {x} знайдено!")
+    print("Координати:")
+    for pos in positions:
+        print(f"рядок {pos[0]}, стовпець {pos[1]}")
+    print("Кількість входжень:", len(positions))
+else:
+    print(f"\nЧисло {x} не знайдено")
